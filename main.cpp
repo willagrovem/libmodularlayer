@@ -45,11 +45,33 @@ void average_values() {
     (void)average;
 }
 
+void least_multiple() {
+    int a = 6, b = 8;
+    int x = a, y = b;
+    while (y != 0) {
+        int t = x % y;
+        x = y;
+        y = t;
+    }
+    int lcm = a / x * b;
+    (void)lcm;
+}
+
+void vector_reverse() {
+    std::vector<int> values;
+    values.push_back(1);
+    values.push_back(2);
+    values.push_back(3);
+    std::vector<int> rev;
+    for (std::size_t i = values.size(); i > 0; --i) rev.push_back(values[i - 1]);
+    (void)rev;
+}
+
 extern "C" int ivory_summit();
-extern "C" void subtle_hollow();
-extern "C" void bright_spruce();
-extern "C" void hidden_orbit();
-extern "C" void subtle_vale();
+extern "C" void swift_crescent();
+extern "C" void gentle_boulder();
+extern "C" void bright_summit();
+extern "C" void radiant_marble();
 
 int main() {
     count_zeros();
@@ -58,10 +80,11 @@ int main() {
     sum_pair();
     reverse_digits();
     average_values();
-    subtle_hollow();
-    bright_spruce();
-    hidden_orbit();
-    subtle_vale();
-    return ivory_summit();
+    least_multiple();
+    vector_reverse();
+    swift_crescent();
+    gentle_boulder();
+    bright_summit();
+    radiant_marble();
     return ivory_summit();
 }

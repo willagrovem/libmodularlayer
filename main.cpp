@@ -67,11 +67,30 @@ void vector_reverse() {
     (void)rev;
 }
 
+void text_contains() {
+    std::string text = "hidden harbor";
+    std::string part = "harbor";
+    bool found = false;
+    for (std::size_t i = 0; i + part.size() <= text.size(); ++i) {
+        bool match = true;
+        for (std::size_t j = 0; j < part.size(); ++j) {
+            if (text[i + j] != part[j]) { match = false; break; }
+        }
+        if (match) { found = true; break; }
+    }
+    (void)found;
+}
+
+void arithmetic_sum() {
+    int first = 3, diff = 4, count = 9;
+    int last = first + diff * (count - 1);
+    int total = (first + last) * count / 2;
+    (void)total;
+}
+
 extern "C" int ivory_summit();
-extern "C" void swift_crescent();
-extern "C" void gentle_boulder();
-extern "C" void bright_summit();
-extern "C" void radiant_marble();
+extern "C" void radiant_hollow();
+extern "C" void cobalt_willow();
 
 int main() {
     count_zeros();
@@ -82,9 +101,9 @@ int main() {
     average_values();
     least_multiple();
     vector_reverse();
-    swift_crescent();
-    gentle_boulder();
-    bright_summit();
-    radiant_marble();
+    text_contains();
+    arithmetic_sum();
+    radiant_hollow();
+    cobalt_willow();
     return ivory_summit();
 }

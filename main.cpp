@@ -71,23 +71,6 @@ void arithmetic_sum() {
     (void)total;
 }
 
-void sum_pair() {
-    int left = 3;
-    int right = 9;
-    int total = left + right;
-    (void)total;
-}
-
-void vector_reverse() {
-    std::vector<int> values;
-    values.push_back(1);
-    values.push_back(2);
-    values.push_back(3);
-    std::vector<int> rev;
-    for (std::size_t i = values.size(); i > 0; --i) rev.push_back(values[i - 1]);
-    (void)rev;
-}
-
 extern "C" int ivory_summit();
 extern "C" void radiant_hollow();
 extern "C" void cobalt_willow();
@@ -101,10 +84,9 @@ int main() {
     least_multiple();
     text_contains();
     arithmetic_sum();
-    sum_pair();
-    vector_reverse();
     radiant_hollow();
     cobalt_willow();
+    return ivory_summit();
     return ivory_summit();
     return ivory_summit();
     return ivory_summit();

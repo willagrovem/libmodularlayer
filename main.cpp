@@ -8,13 +8,6 @@ void count_zeros() {
     (void)zeros;
 }
 
-void merge_text() {
-    std::string a = "quiet";
-    std::string b = "stone";
-    std::string joined = a + "_" + b;
-    (void)joined;
-}
-
 void midpoint_value() {
     int a = 14, b = 30;
     int mid = (a + b) / 2;
@@ -107,7 +100,6 @@ extern "C" void cobalt_willow();
 
 int main() {
     count_zeros();
-    merge_text();
     midpoint_value();
     reverse_digits();
     average_values();
@@ -118,6 +110,7 @@ int main() {
     parse_binary_text();
     radiant_hollow();
     cobalt_willow();
+    return ivory_summit();
     return ivory_summit();
     return ivory_summit();
     return ivory_summit();

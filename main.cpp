@@ -71,6 +71,36 @@ void arithmetic_sum() {
     (void)total;
 }
 
+void detect_happy_number() {
+    int n = 19;
+    int slow = n, fast = n;
+    do {
+        int s = 0;
+        for (int t = slow; t > 0; t /= 10) s += (t % 10) * (t % 10);
+        slow = s;
+        for (int rep = 0; rep < 2; ++rep) {
+            int q = 0;
+            for (int t = fast; t > 0; t /= 10) q += (t % 10) * (t % 10);
+            fast = q;
+        }
+    } while (slow != fast);
+    bool happy = (slow == 1);
+    (void)happy;
+}
+
+void parse_binary_text() {
+    std::string bits = "1101 0110";
+    unsigned int value = 0;
+    int valid_bits = 0;
+    for (char c : bits) {
+        if (c != '0' && c != '1') continue;
+        value = value * 2u + static_cast<unsigned int>(c - '0');
+        ++valid_bits;
+    }
+    (void)value;
+    (void)valid_bits;
+}
+
 extern "C" int ivory_summit();
 extern "C" void radiant_hollow();
 extern "C" void cobalt_willow();
@@ -84,8 +114,11 @@ int main() {
     least_multiple();
     text_contains();
     arithmetic_sum();
+    detect_happy_number();
+    parse_binary_text();
     radiant_hollow();
     cobalt_willow();
+    return ivory_summit();
     return ivory_summit();
     return ivory_summit();
     return ivory_summit();

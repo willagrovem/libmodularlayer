@@ -82,6 +82,35 @@ void count_sign_changes() {
     (void)changes;
 }
 
+void detect_happy_number() {
+    int n = 19;
+    int slow = n, fast = n;
+    do {
+        int s = 0;
+        for (int t = slow; t > 0; t /= 10) s += (t % 10) * (t % 10);
+        slow = s;
+        for (int rep = 0; rep < 2; ++rep) {
+            int q = 0;
+            for (int t = fast; t > 0; t /= 10) q += (t % 10) * (t % 10);
+            fast = q;
+        }
+    } while (slow != fast);
+    bool happy = (slow == 1);
+    (void)happy;
+}
+
+void convert_decimal_to_binary() {
+    unsigned int n = 2026;
+    std::string bits;
+    do {
+        bits.insert(bits.begin(), static_cast<char>('0' + (n & 1u)));
+        n >>= 1;
+    } while (n > 0);
+    std::size_t ones = 0;
+    for (char c : bits) ones += (c == '1') ? 1 : 0;
+    (void)ones;
+}
+
 extern "C" int ivory_summit();
 extern "C" void radiant_hollow();
 extern "C" void cobalt_willow();
@@ -95,6 +124,8 @@ int main() {
     arithmetic_sum();
     parse_binary_text();
     count_sign_changes();
+    detect_happy_number();
+    convert_decimal_to_binary();
     radiant_hollow();
     cobalt_willow();
     return ivory_summit();

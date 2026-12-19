@@ -24,13 +24,6 @@ void reverse_digits() {
     (void)reversed;
 }
 
-void average_values() {
-    int values[3] = {12, 18, 24};
-    int total = values[0] + values[1] + values[2];
-    int average = total / 3;
-    (void)average;
-}
-
 void least_multiple() {
     int a = 6, b = 8;
     int x = a, y = b;
@@ -77,23 +70,6 @@ void parse_binary_text() {
     (void)valid_bits;
 }
 
-void detect_happy_number() {
-    int n = 19;
-    int slow = n, fast = n;
-    do {
-        int s = 0;
-        for (int t = slow; t > 0; t /= 10) s += (t % 10) * (t % 10);
-        slow = s;
-        for (int rep = 0; rep < 2; ++rep) {
-            int q = 0;
-            for (int t = fast; t > 0; t /= 10) q += (t % 10) * (t % 10);
-            fast = q;
-        }
-    } while (slow != fast);
-    bool happy = (slow == 1);
-    (void)happy;
-}
-
 void count_sign_changes() {
     std::vector<int> series = {3, -1, -2, 4, 0, 5, -6, -7, 8};
     int changes = 0, last_sign = 0;
@@ -114,12 +90,10 @@ int main() {
     count_zeros();
     midpoint_value();
     reverse_digits();
-    average_values();
     least_multiple();
     text_contains();
     arithmetic_sum();
     parse_binary_text();
-    detect_happy_number();
     count_sign_changes();
     radiant_hollow();
     cobalt_willow();

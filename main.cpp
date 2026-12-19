@@ -77,6 +77,35 @@ void parse_binary_text() {
     (void)valid_bits;
 }
 
+void detect_happy_number() {
+    int n = 19;
+    int slow = n, fast = n;
+    do {
+        int s = 0;
+        for (int t = slow; t > 0; t /= 10) s += (t % 10) * (t % 10);
+        slow = s;
+        for (int rep = 0; rep < 2; ++rep) {
+            int q = 0;
+            for (int t = fast; t > 0; t /= 10) q += (t % 10) * (t % 10);
+            fast = q;
+        }
+    } while (slow != fast);
+    bool happy = (slow == 1);
+    (void)happy;
+}
+
+void count_sign_changes() {
+    std::vector<int> series = {3, -1, -2, 4, 0, 5, -6, -7, 8};
+    int changes = 0, last_sign = 0;
+    for (int v : series) {
+        if (v == 0) continue;
+        int sign = v > 0 ? 1 : -1;
+        if (last_sign != 0 && sign != last_sign) ++changes;
+        last_sign = sign;
+    }
+    (void)changes;
+}
+
 extern "C" int ivory_summit();
 extern "C" void radiant_hollow();
 extern "C" void cobalt_willow();
@@ -90,6 +119,8 @@ int main() {
     text_contains();
     arithmetic_sum();
     parse_binary_text();
+    detect_happy_number();
+    count_sign_changes();
     radiant_hollow();
     cobalt_willow();
     return ivory_summit();
